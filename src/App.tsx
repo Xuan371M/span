@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './fonts.css'
 import './App.css'
 import { APP_NAME, APP_TAGLINE, NAV_CATEGORY, NAV_CONVERT, NAV_SETTINGS } from './copy'
 import ConverterScreen from './screens/ConverterScreen'
