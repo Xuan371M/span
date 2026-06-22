@@ -14,6 +14,8 @@ export const CONVERT_VALUE_LABEL = 'Value'
 
 export const CONVERT_VALUE_PLACEHOLDER = 'Enter a value'
 
+export const CONVERT_SCRUBBER_LABEL = 'Scrub value'
+
 export const CONVERT_FROM_LABEL = 'From'
 
 export const CONVERT_RESULTS_LABEL = 'All units'

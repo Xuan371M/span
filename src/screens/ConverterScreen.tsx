@@ -6,21 +6,32 @@ import {
   CONVERT_EMPTY,
   CONVERT_FROM_LABEL,
   CONVERT_RESULTS_LABEL,
+  CONVERT_SCRUBBER_LABEL,
   CONVERT_VALUE_LABEL,
   CONVERT_VALUE_PLACEHOLDER,
 } from '../copy'
 import { type ConverterState } from '../state/useConverter'
+import TickScrubber from '../components/TickScrubber'
 
 type ConverterScreenProps = {
   converter: ConverterState
   onChangeCategory: () => void
 }
 
+function scrubberText(value: number): string {
+  if (!Number.isFinite(value)) {
+    return '0'
+  }
+  return String(value)
+}
+
 export default function ConverterScreen({ converter, onChangeCategory }: ConverterScreenProps) {
-  const { category, fromUnit, value, results, precision, setValue, setFromUnit } = converter
+  const { category, fromUnit, value, numericValue, results, precision, setValue, setFromUnit } =
+    converter
   const activeUnit = findUnit(category, fromUnit)
   const fromName = activeUnit !== null ? activeUnit.name : fromUnit
   const isEmpty = value.trim() === ''
+  const scrubberValue = Number.isFinite(numericValue) ? numericValue : 0
 
   return (
     <section className="screen convert-screen">
@@ -47,6 +58,13 @@ export default function ConverterScreen({ converter, onChangeCategory }: Convert
           </span>
         </div>
         <span className="value-from-name">{fromName}</span>
+        <TickScrubber
+          value={scrubberValue}
+          onChange={(next) => setValue(scrubberText(next))}
+          label={CONVERT_SCRUBBER_LABEL}
+          unitCode={fromUnit}
+          formatValue={(tickValue) => formatValue(tickValue, 1)}
+        />
       </div>
 
       <div className="results-block">

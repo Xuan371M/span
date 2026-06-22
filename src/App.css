@@ -484,9 +484,116 @@ body {
   letter-spacing: 0.1em;
 }
 
+.scrubber {
+  margin-top: 4px;
+}
+
+.scrubber-track {
+  position: relative;
+  height: 76px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scrubber-track:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.scrubber-track::before,
+.scrubber-track::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scrubber-track::before {
+  left: 0;
+  background-image: linear-gradient(to right, var(--surface-raised), transparent);
+}
+
+.scrubber-track::after {
+  right: 0;
+  background-image: linear-gradient(to left, var(--surface-raised), transparent);
+}
+
+.scrubber-tape {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.scrubber-tick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  background-color: var(--ink-dim);
+}
+
+.scrubber-tick-major {
+  height: 30px;
+  background-color: var(--ink-soft);
+}
+
+.scrubber-tick-label {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.scrubber-index {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 2px;
+  height: 44px;
+  margin-left: -1px;
+  background-color: var(--accent);
+  pointer-events: none;
+}
+
+.scrubber-index::after {
+  content: '';
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .scrubber-tape,
+  .scrubber-index,
+  .scrubber-tick {
+    transition: none !important;
   }
 }
