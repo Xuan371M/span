@@ -145,6 +145,30 @@ describe('useConverter', () => {
     expect(stored.unlocked).toBe(true)
   })
 
+  it('grants and persists the unlock through the purchase facade', async () => {
+    await mount()
+    let result: string | undefined
+    await act(async () => {
+      result = await latest?.unlockPlus()
+    })
+    expect(result).toBe('granted')
+    expect(latest?.unlocked).toBe(true)
+    const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) as string)
+    expect(stored.unlocked).toBe(true)
+  })
+
+  it('grants and persists the unlock through restore', async () => {
+    await mount()
+    let result: string | undefined
+    await act(async () => {
+      result = await latest?.restorePurchase()
+    })
+    expect(result).toBe('granted')
+    expect(latest?.unlocked).toBe(true)
+    const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) as string)
+    expect(stored.unlocked).toBe(true)
+  })
+
   it('restores the last category from storage on mount', async () => {
     localStorage.setItem(
       SETTINGS_KEY,

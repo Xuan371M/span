@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { convertAll } from '../logic/convert'
 import { CATEGORIES, findCategory, findUnit } from '../logic/units'
 import { loadSettings, saveSettings } from '../storage/store'
+import { requestPlus, restorePlus, type UnlockResult } from '../purchase/purchase'
 import {
   DEFAULT_CATEGORY_ID,
   type Category,
@@ -25,6 +26,8 @@ export type ConverterState = {
   setValue: (next: string) => void
   setPrecision: (next: number) => void
   setUnlocked: (next: boolean) => void
+  unlockPlus: () => Promise<UnlockResult>
+  restorePurchase: () => Promise<UnlockResult>
 }
 
 function resolveCategory(categoryId: string): Category {
@@ -93,6 +96,22 @@ export function useConverter(): ConverterState {
     [persist, settings],
   )
 
+  const unlockPlus = useCallback(async (): Promise<UnlockResult> => {
+    const result = await requestPlus()
+    if (result === 'granted') {
+      persist({ ...settings, unlocked: true })
+    }
+    return result
+  }, [persist, settings])
+
+  const restorePurchase = useCallback(async (): Promise<UnlockResult> => {
+    const result = await restorePlus()
+    if (result === 'granted') {
+      persist({ ...settings, unlocked: true })
+    }
+    return result
+  }, [persist, settings])
+
   const activeFromUnit = useMemo(
     () => (findUnit(category, fromUnit) !== null ? fromUnit : defaultUnitFor(category)),
     [category, fromUnit],
@@ -121,5 +140,7 @@ export function useConverter(): ConverterState {
     setValue,
     setPrecision,
     setUnlocked,
+    unlockPlus,
+    restorePurchase,
   }
 }

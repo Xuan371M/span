@@ -31,7 +31,11 @@ export default function App() {
 
       <main className="app-main">
         {tab === 'convert' ? (
-          <ConverterScreen converter={converter} onChangeCategory={() => setTab('category')} />
+          <ConverterScreen
+            converter={converter}
+            onChangeCategory={() => setTab('category')}
+            onRemoveAds={() => setTab('settings')}
+          />
         ) : null}
         {tab === 'category' ? (
           <CategoryScreen converter={converter} onSelect={() => setTab('convert')} />

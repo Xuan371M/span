@@ -12,10 +12,12 @@ import {
 } from '../copy'
 import { type ConverterState } from '../state/useConverter'
 import TickScrubber from '../components/TickScrubber'
+import AdSlot from '../components/AdSlot'
 
 type ConverterScreenProps = {
   converter: ConverterState
   onChangeCategory: () => void
+  onRemoveAds: () => void
 }
 
 function scrubberText(value: number): string {
@@ -25,8 +27,8 @@ function scrubberText(value: number): string {
   return String(value)
 }
 
-export default function ConverterScreen({ converter, onChangeCategory }: ConverterScreenProps) {
-  const { category, fromUnit, value, numericValue, results, precision, setValue, setFromUnit } =
+export default function ConverterScreen({ converter, onChangeCategory, onRemoveAds }: ConverterScreenProps) {
+  const { category, fromUnit, value, numericValue, results, precision, unlocked, setValue, setFromUnit } =
     converter
   const activeUnit = findUnit(category, fromUnit)
   const fromName = activeUnit !== null ? activeUnit.name : fromUnit
@@ -95,6 +97,8 @@ export default function ConverterScreen({ converter, onChangeCategory }: Convert
           })}
         </ul>
       </div>
+
+      <AdSlot unlocked={unlocked} onRemoveAds={onRemoveAds} />
     </section>
   )
 }

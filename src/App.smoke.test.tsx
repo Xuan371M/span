@@ -7,6 +7,7 @@ let container: HTMLDivElement
 let root: Root
 
 beforeEach(() => {
+  localStorage.clear()
   container = document.createElement('div')
   document.body.appendChild(container)
   root = createRoot(container)
@@ -118,5 +119,56 @@ describe('App shell', () => {
     click(increase)
     await settle()
     expect(container.querySelector('.precision-value')?.textContent).toBe('5')
+  })
+
+  it('reserves the ad placeholder on the converter board for free users', async () => {
+    render(<App />)
+    await settle()
+    expect(container.querySelector('.ad-slot')).not.toBeNull()
+    expect(container.querySelector('.ad-slot-frame')).not.toBeNull()
+  })
+
+  it('shows the span plus paywall in settings', async () => {
+    render(<App />)
+    await settle()
+    const tabs = Array.from(container.querySelectorAll('.tab'))
+    const settingsTab = tabs.find((tab) => tab.textContent === 'Settings')
+    click(settingsTab as Element)
+    await settle()
+    expect(container.querySelector('.plus-offer')).not.toBeNull()
+    const labels = Array.from(container.querySelectorAll('.section-label')).map(
+      (node) => node.textContent,
+    )
+    expect(labels).toContain('Span Plus')
+  })
+
+  it('unlocks span plus and removes the placeholder', async () => {
+    render(<App />)
+    await settle()
+    const tabs = Array.from(container.querySelectorAll('.tab'))
+    const settingsTab = tabs.find((tab) => tab.textContent === 'Settings')
+    click(settingsTab as Element)
+    await settle()
+    const unlock = Array.from(container.querySelectorAll('.action-primary')).find(
+      (node) => node.textContent === 'Unlock Span Plus',
+    )
+    click(unlock as Element)
+    await settle()
+    expect(container.querySelector('.plus-done')).not.toBeNull()
+    const convertTab = Array.from(container.querySelectorAll('.tab')).find(
+      (tab) => tab.textContent === 'Convert',
+    )
+    click(convertTab as Element)
+    await settle()
+    expect(container.querySelector('.ad-slot')).toBeNull()
+  })
+
+  it('routes the remove ads affordance to the settings paywall', async () => {
+    render(<App />)
+    await settle()
+    const remove = container.querySelector('.ad-slot-remove')
+    click(remove)
+    await settle()
+    expect(container.querySelector('.plus-offer')).not.toBeNull()
   })
 })

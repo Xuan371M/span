@@ -56,3 +56,28 @@ export const ABOUT_BODY =
   'Span is a fully offline unit converter. Pick a category, type a value, and every unit updates at once. No network, no accounts, no permissions.'
 
 export const SETTINGS_VERSION_LABEL = 'Version'
+
+export const PLUS_SECTION_LABEL = 'Span Plus'
+
+export const PLUS_BODY =
+  'Every unit and category is free forever. Span Plus removes the banner so the conversion board stays clean.'
+
+export const PLUS_BENEFIT_ADS = 'Removes the banner ad'
+
+export const PLUS_BENEFIT_ONCE = 'One-time purchase, no subscription'
+
+export const PLUS_UNLOCK = 'Unlock Span Plus'
+
+export const PLUS_RESTORE = 'Restore'
+
+export const PLUS_DONE_TITLE = 'Unlocked'
+
+export const PLUS_DONE_BODY = 'You have Span Plus. The banner is gone and the board stays ad free.'
+
+export const PLUS_UNAVAILABLE = 'The store is not available right now. Try again in a moment.'
+
+export const AD_SLOT_LABEL = 'advertisement'
+
+export const AD_SLOT_BODY = 'Reserved space'
+
+export const AD_SLOT_REMOVE = 'Remove ads'
